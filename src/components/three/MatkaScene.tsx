@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
@@ -29,6 +29,15 @@ export const LID_FOLLOWS_SPIN: boolean = false;
  * "procedural" = the previous canvas-generated smoke-fired clay. Flip to revert.
  */
 export const POT_TEXTURE: "photo" | "procedural" = "photo";
+
+/**
+ * Scroll-performance mode (added 2026-11-28, after profiling showed the 3D canvas made the whole page GPU-bound).
+ * true = (1) rendering pauses completely while the hero is off-screen, resumes when it returns;
+ *        (2) lighter while visible: pixel ratio capped at 1.25, 1024 shadow map, rice grains don't cast shadows,
+ *            floor contact-shadow rendered once instead of every frame.
+ * false = previous behaviour (always rendering, dpr up to 1.75, 2048 shadows, grain shadows, live contact shadow).
+ */
+export const PERF_MODE: boolean = true;
 /** Slight darkening of the photo clay (≈15–18%) so it reads as fired, not freshly thrown. "#ffffff" = untinted. */
 const POT_TINT = POT_TEXTURE === "photo" ? (POT_REALISM ? "#c6b5aa" : "#d4c9c3") : "#ffffff";
 const BUMP = POT_REALISM ? 0.45 : 0.7;
@@ -169,10 +178,10 @@ function Pulao() {
         <sphereGeometry args={[1, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#e9d6a8" roughness={0.75} />
       </mesh>
-      <instancedMesh ref={grains} args={[grainGeo, undefined, count]} castShadow receiveShadow>
+      <instancedMesh ref={grains} args={[grainGeo, undefined, count]} castShadow={!PERF_MODE} receiveShadow>
         <meshStandardMaterial roughness={0.42} />
       </instancedMesh>
-      <instancedMesh ref={nuts} args={[nutGeo, undefined, nutCount]} castShadow>
+      <instancedMesh ref={nuts} args={[nutGeo, undefined, nutCount]} castShadow={!PERF_MODE}>
         <meshStandardMaterial color="#d8a467" roughness={0.5} />
       </instancedMesh>
       {/* boiled egg, centred like the restaurant's plating */}
@@ -361,10 +370,22 @@ function Matka() {
 }
 
 export default function MatkaScene() {
+  // (1) pause the render loop entirely while the hero is scrolled out of view
+  const wrap = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    if (!PERF_MODE || !wrap.current) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: "120px 0px" });
+    io.observe(wrap.current);
+    return () => io.disconnect();
+  }, []);
+
   return (
+    <div ref={wrap} className="h-full w-full">
     <Canvas
+      frameloop={PERF_MODE && !onScreen ? "never" : "always"}
       shadows
-      dpr={[1, 1.75]}
+      dpr={PERF_MODE ? [1, 1.25] : [1, 1.75]}
       camera={{ fov: 32, position: [0, 2.5, 9.5], near: 0.1, far: 60 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
@@ -384,7 +405,7 @@ export default function MatkaScene() {
         intensity={160}
         color="#ffb070"
         castShadow
-        shadow-mapSize={POT_REALISM ? [2048, 2048] : [1024, 1024]}
+        shadow-mapSize={POT_REALISM && !PERF_MODE ? [2048, 2048] : [1024, 1024]}
         // bias removes the "fingerprint" shadow-acne ripples on the curved pot
         shadow-bias={POT_REALISM ? -0.0004 : 0}
         shadow-normalBias={POT_REALISM ? 0.035 : 0}
@@ -402,8 +423,9 @@ export default function MatkaScene() {
       <Matka />
       <Steam />
       <Embers />
-      <ContactShadows position={[0, -0.1, 0]} opacity={0.75} scale={8} blur={2.6} far={3} color="#000" />
+      <ContactShadows position={[0, -0.1, 0]} opacity={0.75} scale={8} blur={2.6} far={3} color="#000" frames={PERF_MODE ? 1 : Infinity} />
       <Rig />
     </Canvas>
+    </div>
   );
 }
