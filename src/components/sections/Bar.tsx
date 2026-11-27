@@ -33,8 +33,8 @@ export default function Bar() {
 
   return (
     <section ref={root} id="bar" aria-label="The bar" className="relative bg-maroon">
-      <div data-bar-pin className="flex min-h-svh flex-col justify-center overflow-hidden py-24">
-        <div className="mb-12 flex flex-col gap-4 px-6 md:flex-row md:items-end md:justify-between md:px-12">
+      <div data-bar-pin className="flex min-h-svh flex-col justify-center overflow-hidden py-16 md:py-12">
+        <div className="mb-10 flex flex-col gap-4 px-6 md:mb-8 md:flex-row md:items-end md:justify-between md:px-12">
           <div>
             <p className="kicker mb-5 text-mustard">Kitchen &amp; Bar</p>
             <h2 className="font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.9] font-semibold">
@@ -47,7 +47,7 @@ export default function Bar() {
         <div className="overflow-x-auto [scrollbar-width:none] md:overflow-visible">
           <div ref={track} className="flex w-max snap-x snap-mandatory gap-5 px-6 md:gap-8 md:px-12">
             {drinks.map((d, i) => (
-              <figure key={d.name} className="group w-[72vw] shrink-0 snap-start sm:w-[44vw] md:w-[26vw] lg:w-[22vw]">
+              <figure key={d.name} className="group w-[72vw] shrink-0 snap-start sm:w-[44vw] md:w-[min(26vw,calc((100svh-330px)*0.75))] lg:w-[min(22vw,calc((100svh-330px)*0.75))]">
                 <div className="relative aspect-[3/4] overflow-hidden bg-ink">
                   <Image
                     src={d.img.src}
