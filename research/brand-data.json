@@ -1,0 +1,82 @@
+{
+  "verifiedAt": "2026-11-27",
+  "source": "Instagram profile metadata + 372-post export supplied by project owner",
+  "brand": {
+    "name": "Am Aha",
+    "teluguWordmark": "అం అః",
+    "tagline": "The Sound Of Food",
+    "bioLine": "Feel the 'am' and 'aha' in every bite!",
+    "descriptors": [
+      "Telugu Kitchen and Bar",
+      "Telugu Kitchen & Banquets"
+    ]
+  },
+  "accounts": [
+    {
+      "handle": "am.aha.kitchenandbar",
+      "displayName": "Am Aha - The Sound Of Food",
+      "followers": 17181,
+      "chapter": "Chapter2"
+    },
+    {
+      "handle": "am.aha_miyapur",
+      "displayName": "AM AHA TELUGU KITCHEN & BANQUETS MIYAPUR",
+      "followers": 3701,
+      "chapter": "Chapter3"
+    }
+  ],
+  "branches": [
+    {
+      "name": "HITEC City",
+      "phone": "+91 90108 36789",
+      "map": "https://maps.app.goo.gl/FiCrrgDJqkUKdhgWA",
+      "address": null
+    },
+    {
+      "name": "Inorbit Mall",
+      "phone": "+91 94265 66789",
+      "map": "https://maps.app.goo.gl/B6RQGkTWQ8EetNf48",
+      "address": null
+    },
+    {
+      "name": "Miyapur",
+      "phone": "+91 90109 26789",
+      "map": "https://maps.app.goo.gl/wFuomiuApZcuXjZu9",
+      "address": "3rd Floor, Infinity Mall, Miyapur, Hyderabad"
+    }
+  ],
+  "menu": {
+    "hero": "Matka Pulao",
+    "onSite": "see src/lib/content.ts",
+    "full": "see research/menu-and-food-items.md"
+  },
+  "unknown": [
+    "openingHours",
+    "prices",
+    "HITEC exact street address",
+    "media usage sign-off"
+  ],
+  "chapters": [
+    {
+      "no": 1,
+      "branch": "Inorbit Mall",
+      "opened": "2024-09-16"
+    },
+    {
+      "no": 2,
+      "branch": "HITEC City",
+      "opened": "2026-02-02"
+    },
+    {
+      "no": 3,
+      "branch": "Miyapur",
+      "opened": "2026-06-25",
+      "theme": "Raagam & Ruchi",
+      "banquetSeats": 300
+    }
+  ],
+  "press": [
+    "The New Indian Express — 'Scrumptiously Southern'",
+    "WOW Hyderabad — 'a testament to Telugu flavors'"
+  ]
+}
